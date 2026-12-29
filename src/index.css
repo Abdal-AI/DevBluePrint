@@ -1,0 +1,359 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-editorial: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-wp: 'DM Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  /* Backgrounds */
+  --bg-primary: #050706;
+  --bg-gradient: radial-gradient(circle at top, #0a1f12 0%, #050706 70%);
+
+  /* Glassy Surfaces */
+  --surface-glass: rgba(12, 18, 14, 0.75);
+  --surface-input: rgba(0, 0, 0, 0.45);
+  --border-glass: rgba(34, 197, 94, 0.30);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+
+  /* Brand Accents (Green) */
+  --accent-primary: #22c55e;
+  --accent-hover: #16a34a;
+  --accent-soft: rgba(34, 197, 94, 0.15);
+  --accent-text: #4ade80;
+
+  /* Text Colors */
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --text-on-accent: #052e16;
+
+  /* Effects */
+  --blur-glass: blur(18px);
+  --shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.6);
+  --radius-card: 16px;
+  --radius-input: 10px;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg-gradient);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+}
+
+/* Shared Unified Component Classes (Client & Admin) */
+.glass-card {
+  background: var(--surface-glass);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-glass);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid var(--border-glass);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-hover), var(--accent-primary));
+  color: var(--text-on-accent);
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-input);
+  padding: 0.8rem 1.25rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.input-dark {
+  width: 100%;
+  background: var(--surface-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  color: var(--text-primary);
+  padding: 0.7rem 0.85rem;
+  box-sizing: border-box;
+}
+
+.input-dark::placeholder {
+  color: var(--text-muted);
+}
+
+.input-dark:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.wp-serif {
+  font-family: var(--font-editorial);
+}
+
+.wp-sans {
+  font-family: var(--font-wp);
+}
+
+/* ==========================================
+   Dark Obsidian + Liquid Glass (Black & Emerald)
+   ========================================== */
+
+.obsidian-canvas {
+  background-color: #050706;
+  color: #f8fafc;
+}
+
+.obsidian-surface {
+  background-color: #0b0f0d;
+}
+
+.glass-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.065) 0%,
+    rgba(255, 255, 255, 0.018) 100%
+  );
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 20px 40px -15px rgba(0, 0, 0, 0.72);
+}
+
+.glass-panel-hover {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(16, 185, 129, 0.40);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    0 24px 48px -18px rgba(0, 0, 0, 0.75),
+    0 0 28px -8px rgba(16, 185, 129, 0.20);
+}
+
+.glass-nav {
+  background: rgba(8, 12, 10, 0.72);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-button-green {
+  background: rgba(16, 185, 129, 0.14);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  color: #ecfdf5;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 24px rgba(16, 185, 129, 0.18);
+  transition: all 0.25s ease;
+}
+
+.glass-button-green:hover {
+  background: rgba(16, 185, 129, 0.28);
+  border-color: rgba(52, 211, 153, 0.72);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 32px rgba(16, 185, 129, 0.36);
+}
+
+.glass-button-subtle {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  transition: all 0.2s ease;
+}
+
+.glass-button-subtle:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(16, 185, 129, 0.38);
+  color: #ffffff;
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: #f8fafc;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-input::placeholder {
+  color: #64748b;
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.065);
+  border-color: rgba(16, 185, 129, 0.55);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+}
+
+/* Subtle dark perspective / isometric grid backdrop */
+.iso-grid-bg {
+  background-image:
+    linear-gradient(30deg, rgba(255, 255, 255, 0.038) 1px, transparent 1px),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.038) 1px, transparent 1px);
+  background-size: 64px 37px;
+  mask-image: radial-gradient(ellipse 85% 75% at 62% 45%, #000 35%, transparent 92%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 62% 45%, #000 35%, transparent 92%);
+}
+
+.emerald-hero-glow {
+  background: radial-gradient(
+    circle,
+    rgba(16, 185, 129, 0.22) 0%,
+    rgba(16, 185, 129, 0.06) 36%,
+    rgba(5, 7, 6, 0) 70%
+  );
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes floatAlt {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes dashOrbit {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes pulseNode {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-alt {
+  animation: floatAlt 7.2s ease-in-out infinite;
+}
+
+.animate-dash-orbit {
+  animation: dashOrbit 14s linear infinite;
+}
+
+.animate-pulse-node {
+  animation: pulseNode 3.6s ease-in-out infinite;
+}
+
+/* Custom dark select dropdown readability */
+.glass-select option {
+  background-color: #0b0f0d;
+  color: #f8fafc;
+}
+
+/* ==========================================
+   Branded Footer (codewithabdal.com)
+   ========================================== */
+
+.site-footer {
+  margin-top: 4rem;
+  padding: 2rem 1.5rem;
+  background: rgba(10, 15, 12, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(34, 197, 94, 0.25);
+  color: #9ca3af;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.9rem;
+}
+
+.footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.footer-brand strong {
+  color: #f3f4f6;
+  font-size: 1rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #22c55e;
+}
+
+.footer-credit a {
+  color: #22c55e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-credit a:hover {
+  text-decoration: underline;
+}
